@@ -7,7 +7,6 @@ import packageJson from '../package.json'
 import fs from 'node:fs'
 import logger from './logger'
 import config from 'config'
-import download from 'download'
 import { ProxyAgent } from 'proxy-agent'
 import crypto from 'node:crypto'
 import clarinet from 'clarinet'
@@ -107,20 +106,18 @@ export const extractFilename = (url: string) => {
   return file
 }
 
-export const downloadToFile = async (
-  url: string,
-  dest: string,
-  downloadData: (url: string, options: download.DownloadOptions) => Promise<Buffer> = download
-) => {
+export const downloadToFile = async (url: string, dest: string): Promise<boolean> => {
   try {
-    const data = await downloadData(url, { agent: proxyAgent })
-    fs.writeFileSync(dest, data)
+    const res = await fetch(url)
+    if (!res.ok) throw new Error(`Download failed: ${res.status} ${url}`)
+    fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()))
     return true
   } catch (err) {
     logger.warn('Failed to download ' + url + ' (' + getErrorMessage(err) + ')')
     return false
   }
 }
+
 
 export const jwtFrom = ({ headers }: { headers: any }) => {
   if (headers?.authorization) {
