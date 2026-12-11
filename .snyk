@@ -4,3 +4,10 @@ ignore:
     - '*':
         reason: No fixed release exists. Backs reviews and orders; replacement planned.
         expires: 2027-03-31T00:00:00.000Z
+
+version: v1.25.0
+ignore:
+  SNYK-JS-URIJS-19963963:
+    - '*':
+        reason: No fixed release exists. Backs reviews and orders; replacement planned.
+        expires: 2027-03-31T00:00:00.000Z
